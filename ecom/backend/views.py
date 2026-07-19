@@ -189,6 +189,7 @@ def register_view(request):
         user = User.objects.create_user(
             username=username, email=email, password=password
         )
+
         Customer.objects.create(user=user, phone=phone, date_of_birth=dob)
 
         generate_otp(email)
@@ -427,7 +428,7 @@ def checkout(request):
                 order_obj.grand_total = grand_total
                 order_obj.save()
 
-                messages.success(request, "Your order has been placed successfully.")
+                # messages.success(request, "Your order has been placed successfully.")
 
                 #print(f"Order Amount: {order_amount}, Shipping Charge: {shipping_charge}, Discount: {discount}, Coupon Discount: {coupon_discount}, VAT Amount: {vat_amount}, Tax Amount: {tax_amount}, Grand Total: {grand_total}")
                 response_data, response_status = create_payment_request(request, order_obj.id)
